@@ -1,0 +1,444 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 13.3' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[         158,           7]
+NotebookDataLength[      15000,         400]
+NotebookOptionsPosition[    14000,         380]
+NotebookOutlinePosition[    14500,         395]
+CellTagsIndexPosition[     14457,         392]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ",
+   RowBox[{"Physics", " ", "Problem", " ", "Generator"}], " ", "*)"}],
+  "\[IndentingNewLine]",
+  RowBox[{"(*", " ",
+   RowBox[{
+   "Generates", " ", "random", " ", "physics", " ", "problems", " ",
+    "across", " ", "various", " ", "topics"}], " ", "*)"}]}]], "Input",
+ CellChangeTimes->{{3.9*^9, 3.9*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"generateKinematicsProblem", "[", "]", ":=",
+   RowBox[{"Module", "[",
+    RowBox[{
+     RowBox[{"{",
+      RowBox[{
+      "initialVelocity", ",", "acceleration", ",", "time", ",",
+       "problemType", ",", "question", ",", "solution"}], "}"}], ",",
+     "\[IndentingNewLine]",
+     RowBox[{
+      RowBox[{"initialVelocity", "=",
+       RowBox[{"RandomReal", "[",
+        RowBox[{"{",
+         RowBox[{"0", ",", "50"}], "}"}], "]"}]}], ";",
+      "\[IndentingNewLine]",
+      RowBox[{"acceleration", "=",
+       RowBox[{"RandomReal", "[",
+        RowBox[{"{",
+         RowBox[{
+          RowBox[{"-", "10"}], ",", "10"}], "}"}], "]"}]}], ";",
+      "\[IndentingNewLine]",
+      RowBox[{"time", "=",
+       RowBox[{"RandomReal", "[",
+        RowBox[{"{",
+         RowBox[{"1", ",", "20"}], "}"}], "]"}]}], ";",
+      "\[IndentingNewLine]",
+      RowBox[{"problemType", "=",
+       RowBox[{"RandomChoice", "[",
+        RowBox[{"{",
+         RowBox[{
+         "\"\<velocity\>\"", ",", "\"\<displacement\>\"", ",",
+          "\"\<finalVelocity\>\""}], "}"}], "]"}]}], ";",
+      "\[IndentingNewLine]",
+      RowBox[{"Switch", "[",
+       RowBox[{"problemType", ",", "\[IndentingNewLine]",
+        RowBox[{"\"\<velocity\>\"", ",", "\[IndentingNewLine]",
+         RowBox[{
+          RowBox[{"question", "=",
+           RowBox[{"StringTemplate", "[",
+            RowBox[{
+            "\"\<An object starts with an initial velocity of `1` m/s and \
+accelerates at `2` m/s² for `3` seconds. What is the final velocity?\>\"",
+             "][",
+             RowBox[{
+              RowBox[{"NumberForm", "[",
+               RowBox[{"initialVelocity", ",", "3"}], "]"}], ",",
+              RowBox[{"NumberForm", "[",
+               RowBox[{"acceleration", ",", "3"}], "]"}], ",",
+              RowBox[{"NumberForm", "[",
+               RowBox[{"time", ",", "3"}], "]"}]}], "]"}]}], ";",
+          "\[IndentingNewLine]",
+          RowBox[{"solution", "=",
+           RowBox[{"initialVelocity", "+",
+            RowBox[{"acceleration", "*", "time"}]}]}]}], ",",
+         "\[IndentingNewLine]",
+         RowBox[{"\"\<displacement\>\"", ",", "\[IndentingNewLine]",
+          RowBox[{
+           RowBox[{"question", "=",
+            RowBox[{"StringTemplate", "[",
+             RowBox[{
+             "\"\<An object starts with an initial velocity of `1` m/s and \
+accelerates at `2` m/s² for `3` seconds. What is the displacement?\>\"", "][",
+              RowBox[{
+               RowBox[{"NumberForm", "[",
+                RowBox[{"initialVelocity", ",", "3"}], "]"}], ",",
+               RowBox[{"NumberForm", "[",
+                RowBox[{"acceleration", ",", "3"}], "]"}], ",",
+               RowBox[{"NumberForm", "[",
+                RowBox[{"time", ",", "3"}], "]"}]}], "]"}]}], ";",
+           "\[IndentingNewLine]",
+           RowBox[{"solution", "=",
+            RowBox[{
+             RowBox[{"initialVelocity", "*", "time"}], "+",
+             RowBox[{"0.5", "*", "acceleration", "*",
+              RowBox[{"time", "^", "2"}]}]}]}]}]}], "]"}], ";",
+      "\[IndentingNewLine]",
+      RowBox[{"Association", "[",
+       RowBox[{
+        RowBox[{"\"\<Question\>\"", "\[Rule]", "question"}], ",",
+        RowBox[{"\"\<Solution\>\"", "\[Rule]",
+         RowBox[{"NumberForm", "[",
+          RowBox[{"solution", ",", "4"}], "]"}]}], ",",
+        RowBox[{"\"\<Type\>\"", "\[Rule]", "\"\<Kinematics\>\""}]}],
+       "]"}]}]}], "]"}]}], ";"}]], "Input",
+ CellChangeTimes->{{3.9*^9, 3.9*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"generateElectricityProblem", "[", "]", ":=",
+   RowBox[{"Module", "[",
+    RowBox[{
+     RowBox[{"{",
+      RowBox[{
+      "voltage", ",", "resistance", ",", "current", ",", "power", ",",
+       "problemType", ",", "question", ",", "solution"}], "}"}], ",",
+     "\[IndentingNewLine]",
+     RowBox[{
+      RowBox[{"voltage", "=",
+       RowBox[{"RandomReal", "[",
+        RowBox[{"{",
+         RowBox[{"1", ",", "100"}], "}"}], "]"}]}], ";",
+      "\[IndentingNewLine]",
+      RowBox[{"resistance", "=",
+       RowBox[{"RandomReal", "[",
+        RowBox[{"{",
+         RowBox[{"1", ",", "1000"}], "}"}], "]"}]}], ";",
+      "\[IndentingNewLine]",
+      RowBox[{"problemType", "=",
+       RowBox[{"RandomChoice", "[",
+        RowBox[{"{",
+         RowBox[{
+         "\"\<current\>\"", ",", "\"\<power\>\"", ",", "\"\<voltage\>\""}],
+         "}"}], "]"}]}], ";", "\[IndentingNewLine]",
+      RowBox[{"Switch", "[",
+       RowBox[{"problemType", ",", "\[IndentingNewLine]",
+        RowBox[{"\"\<current\>\"", ",", "\[IndentingNewLine]",
+         RowBox[{
+          RowBox[{"question", "=",
+           RowBox[{"StringTemplate", "[",
+            RowBox[{
+            "\"\<A circuit has a voltage of `1` V and a resistance of `2` \
+Ω. What is the current?\>\"", "][",
+             RowBox[{
+              RowBox[{"NumberForm", "[",
+               RowBox[{"voltage", ",", "3"}], "]"}], ",",
+              RowBox[{"NumberForm", "[",
+               RowBox[{"resistance", ",", "3"}], "]"}]}], "]"}]}], ";",
+          "\[IndentingNewLine]",
+          RowBox[{"solution", "=",
+           RowBox[{"voltage", "/", "resistance"}]}]}], ",",
+         "\[IndentingNewLine]",
+         RowBox[{"\"\<power\>\"", ",", "\[IndentingNewLine]",
+          RowBox[{
+           RowBox[{"question", "=",
+            RowBox[{"StringTemplate", "[",
+             RowBox[{
+             "\"\<A circuit has a voltage of `1` V and a resistance of `2` \
+Ω. What is the power dissipated?\>\"", "][",
+              RowBox[{
+               RowBox[{"NumberForm", "[",
+                RowBox[{"voltage", ",", "3"}], "]"}], ",",
+               RowBox[{"NumberForm", "[",
+                RowBox[{"resistance", ",", "3"}], "]"}]}], "]"}]}], ";",
+           "\[IndentingNewLine]",
+           RowBox[{"solution", "=",
+            RowBox[{
+             RowBox[{"voltage", "^", "2"}], "/", "resistance"}]}]}]}], "]"}],
+      ";", "\[IndentingNewLine]",
+      RowBox[{"Association", "[",
+       RowBox[{
+        RowBox[{"\"\<Question\>\"", "\[Rule]", "question"}], ",",
+        RowBox[{"\"\<Solution\>\"", "\[Rule]",
+         RowBox[{"NumberForm", "[",
+          RowBox[{"solution", ",", "4"}], "]"}]}], ",",
+        RowBox[{"\"\<Type\>\"", "\[Rule]", "\"\<Electricity\>\""}]}],
+       "]"}]}]}], "]"}]}], ";"}]], "Input",
+ CellChangeTimes->{{3.9*^9, 3.9*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"generateWaveProblem", "[", "]", ":=",
+   RowBox[{"Module", "[",
+    RowBox[{
+     RowBox[{"{",
+      RowBox[{
+      "frequency", ",", "wavelength", ",", "speed", ",", "amplitude", ",",
+       "problemType", ",", "question", ",", "solution"}], "}"}], ",",
+     "\[IndentingNewLine]",
+     RowBox[{
+      RowBox[{"frequency", "=",
+       RowBox[{"RandomReal", "[",
+        RowBox[{"{",
+         RowBox[{"1", ",", "1000"}], "}"}], "]"}]}], ";",
+      "\[IndentingNewLine]",
+      RowBox[{"wavelength", "=",
+       RowBox[{"RandomReal", "[",
+        RowBox[{"{",
+         RowBox[{"0.1", ",", "10"}], "}"}], "]"}]}], ";",
+      "\[IndentingNewLine]",
+      RowBox[{"amplitude", "=",
+       RowBox[{"RandomReal", "[",
+        RowBox[{"{",
+         RowBox[{"0.1", ",", "5"}], "}"}], "]"}]}], ";",
+      "\[IndentingNewLine]",
+      RowBox[{"problemType", "=",
+       RowBox[{"RandomChoice", "[",
+        RowBox[{"{",
+         RowBox[{
+         "\"\<speed\>\"", ",", "\"\<frequency\>\"", ",",
+          "\"\<wavelength\>\""}], "}"}], "]"}]}], ";", "\[IndentingNewLine]",
+      RowBox[{"Switch", "[",
+       RowBox[{"problemType", ",", "\[IndentingNewLine]",
+        RowBox[{"\"\<speed\>\"", ",", "\[IndentingNewLine]",
+         RowBox[{
+          RowBox[{"question", "=",
+           RowBox[{"StringTemplate", "[",
+            RowBox[{
+            "\"\<A wave has a frequency of `1` Hz and a wavelength of `2` m. \
+What is the wave speed?\>\"", "][",
+             RowBox[{
+              RowBox[{"NumberForm", "[",
+               RowBox[{"frequency", ",", "3"}], "]"}], ",",
+              RowBox[{"NumberForm", "[",
+               RowBox[{"wavelength", ",", "3"}], "]"}]}], "]"}]}], ";",
+          "\[IndentingNewLine]",
+          RowBox[{"solution", "=",
+           RowBox[{"frequency", "*", "wavelength"}]}]}], ",",
+         "\[IndentingNewLine]",
+         RowBox[{"\"\<frequency\>\"", ",", "\[IndentingNewLine]",
+          RowBox[{
+           RowBox[{"speed", "=",
+            RowBox[{"frequency", "*", "wavelength"}]}], ";",
+           "\[IndentingNewLine]",
+           RowBox[{"question", "=",
+            RowBox[{"StringTemplate", "[",
+             RowBox[{
+             "\"\<A wave has a speed of `1` m/s and a wavelength of `2` m. \
+What is the frequency?\>\"", "][",
+              RowBox[{
+               RowBox[{"NumberForm", "[",
+                RowBox[{"speed", ",", "3"}], "]"}], ",",
+               RowBox[{"NumberForm", "[",
+                RowBox[{"wavelength", ",", "3"}], "]"}]}], "]"}]}], ";",
+           "\[IndentingNewLine]",
+           RowBox[{"solution", "=",
+            RowBox[{"speed", "/", "wavelength"}]}]}]}], "]"}], ";",
+      "\[IndentingNewLine]",
+      RowBox[{"Association", "[",
+       RowBox[{
+        RowBox[{"\"\<Question\>\"", "\[Rule]", "question"}], ",",
+        RowBox[{"\"\<Solution\>\"", "\[Rule]",
+         RowBox[{"NumberForm", "[",
+          RowBox[{"solution", ",", "4"}], "]"}]}], ",",
+        RowBox[{"\"\<Type\>\"", "\[Rule]", "\"\<Waves\>\""}]}], "]"}]}]}],
+    "]"}]}], ";"}]], "Input",
+ CellChangeTimes->{{3.9*^9, 3.9*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"generateThermodynamicsProblem", "[", "]", ":=",
+   RowBox[{"Module", "[",
+    RowBox[{
+     RowBox[{"{",
+      RowBox[{
+      "mass", ",", "specificHeat", ",", "deltaTemp", ",", "heat", ",",
+       "question", ",", "solution"}], "}"}], ",", "\[IndentingNewLine]",
+     RowBox[{
+      RowBox[{"mass", "=",
+       RowBox[{"RandomReal", "[",
+        RowBox[{"{",
+         RowBox[{"0.1", ",", "10"}], "}"}], "]"}]}], ";",
+      "\[IndentingNewLine]",
+      RowBox[{"specificHeat", "=",
+       RowBox[{"RandomChoice", "[",
+        RowBox[{"{",
+         RowBox[{"4180", ",", "900", ",", "390", ",", "2090"}], "}"}],
+        "]"}]}], ";",
+      RowBox[{"(*",
+       RowBox[{"water", ",", "aluminum", ",", "copper", ",", "ice"}], "*)"}],
+      "\[IndentingNewLine]",
+      RowBox[{"deltaTemp", "=",
+       RowBox[{"RandomReal", "[",
+        RowBox[{"{",
+         RowBox[{"5", ",", "100"}], "}"}], "]"}]}], ";",
+      "\[IndentingNewLine]",
+      RowBox[{"question", "=",
+       RowBox[{"StringTemplate", "[",
+        RowBox[{
+        "\"\<How much heat is required to raise the temperature of `1` kg of \
+a substance (specific heat = `2` J/kg·K) by `3` K?\>\"", "][",
+         RowBox[{
+          RowBox[{"NumberForm", "[",
+           RowBox[{"mass", ",", "3"}], "]"}], ",", "specificHeat", ",",
+          RowBox[{"NumberForm", "[",
+           RowBox[{"deltaTemp", ",", "3"}], "]"}]}], "]"}]}], ";",
+      "\[IndentingNewLine]",
+      RowBox[{"solution", "=",
+       RowBox[{"mass", "*", "specificHeat", "*", "deltaTemp"}]}], ";",
+      "\[IndentingNewLine]",
+      RowBox[{"Association", "[",
+       RowBox[{
+        RowBox[{"\"\<Question\>\"", "\[Rule]", "question"}], ",",
+        RowBox[{"\"\<Solution\>\"", "\[Rule]",
+         RowBox[{"NumberForm", "[",
+          RowBox[{"solution", ",", "4"}], "]"}]}], ",",
+        RowBox[{"\"\<Type\>\"", "\[Rule]", "\"\<Thermodynamics\>\""}]}],
+       "]"}]}]}], "]"}]}], ";"}]], "Input",
+ CellChangeTimes->{{3.9*^9, 3.9*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"generateRandomProblem", "[", "]", ":=",
+   RowBox[{"RandomChoice", "[",
+    RowBox[{"{",
+     RowBox[{
+      RowBox[{"generateKinematicsProblem", "[", "]"}], ",",
+      RowBox[{"generateElectricityProblem", "[", "]"}], ",",
+      RowBox[{"generateWaveProblem", "[", "]"}], ",",
+      RowBox[{"generateThermodynamicsProblem", "[", "]"}]}], "}"}], "]"}]}],
+  ";"}]], "Input",
+ CellChangeTimes->{{3.9*^9, 3.9*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"generateProblemSet", "[", "n_", "]", ":=",
+   RowBox[{"Table", "[",
+    RowBox[{
+     RowBox[{"generateRandomProblem", "[", "]"}], ",", "n"}], "]"}]}],
+  ";"}]], "Input",
+ CellChangeTimes->{{3.9*^9, 3.9*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"displayProblem", "[", "problem_", "]", ":=",
+   RowBox[{"Column", "[",
+    RowBox[{"{",
+     RowBox[{
+      RowBox[{"Style", "[",
+       RowBox[{
+        RowBox[{"StringJoin", "[",
+         RowBox[{"\"\<Problem Type: \>\"", ",",
+          RowBox[{"problem", "[", "\"\<Type\>\"", "]"}]}], "]"}], ",",
+        "Bold"}], "]"}], ",",
+      RowBox[{"problem", "[", "\"\<Question\>\"", "]"}], ",",
+      RowBox[{"Style", "[",
+       RowBox[{
+        RowBox[{"StringJoin", "[",
+         RowBox[{"\"\<Answer: \>\"", ",",
+          RowBox[{"ToString", "[",
+           RowBox[{"problem", "[", "\"\<Solution\>\"", "]"}], "]"}]}], "]"}],
+        ",",
+        RowBox[{"FontColor", "\[Rule]", "Blue"}]}], "]"}]}], "}"}], "]"}]}],
+  ";"}]], "Input",
+ CellChangeTimes->{{3.9*^9, 3.9*^9}}],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"displayProblem", "[",
+  RowBox[{"generateRandomProblem", "[", "]"}], "]"}]], "Input",
+ CellChangeTimes->{{3.9*^9, 3.9*^9}}],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     StyleBox["\<\"Problem Type: Kinematics\"\>", "Text",
+      StripOnInput->False,
+      FontWeight->Bold]},
+    {"\<\"An object starts with an initial velocity of 23.5 m/s and \
+accelerates at 4.67 m/s² for 8.12 seconds. What is the final velocity?\"\>"},
+    {
+     StyleBox["\<\"Answer: 61.42\"\>", "Text",
+      StripOnInput->False,
+      FontColor->RGBColor[0, 0, 1]]}
+   },
+   DefaultBaseStyle->"Column",
+   GridBoxAlignment->{"Columns" -> {{Left}}},
+   GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}],
+  "Column"]], "Output",
+ CellChangeTimes->{3.9*^9}]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Column", "[",
+  RowBox[{
+   RowBox[{"displayProblem", "/@",
+    RowBox[{"generateProblemSet", "[", "3", "]"}]}], ",",
+   RowBox[{"Spacer", "[", "20", "]"}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.9*^9, 3.9*^9}}],
+
+Cell[BoxData["..."], "Output",
+ CellChangeTimes->{3.9*^9}]
+}, Open  ]]
+},
+WindowSize->{808, 911},
+WindowMargins->{{4, Automatic}, {Automatic, 4}},
+FrontEndVersion->"13.3 for Mac OS X ARM (64-bit) (July 24, 2023)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"abcd1234-5678-9abc-def0-123456789abc"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[558, 20, 350, 9, 52, "Input",ExpressionUUID->"abcd1234-5678-9abc-def0-123456789ab1"],
+Cell[911, 31, 3528, 85, 388, "Input",ExpressionUUID->"abcd1234-5678-9abc-def0-123456789ab2"],
+Cell[4442, 118, 2819, 70, 304, "Input",ExpressionUUID->"abcd1234-5678-9abc-def0-123456789ab3"],
+Cell[7264, 190, 3118, 77, 325, "Input",ExpressionUUID->"abcd1234-5678-9abc-def0-123456789ab4"],
+Cell[10385, 269, 2018, 50, 178, "Input",ExpressionUUID->"abcd1234-5678-9abc-def0-123456789ab5"],
+Cell[12406, 321, 471, 11, 52, "Input",ExpressionUUID->"abcd1234-5678-9abc-def0-123456789ab6"],
+Cell[12880, 334, 278, 7, 30, "Input",ExpressionUUID->"abcd1234-5678-9abc-def0-123456789ab7"],
+Cell[13161, 343, 835, 22, 73, "Input",ExpressionUUID->"abcd1234-5678-9abc-def0-123456789ab8"],
+Cell[CellGroupData[{
+Cell[14021, 369, 150, 3, 30, "Input",ExpressionUUID->"abcd1234-5678-9abc-def0-123456789ab9"],
+Cell[14174, 374, 646, 17, 67, "Output",ExpressionUUID->"abcd1234-5678-9abc-def0-123456789aba"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[14857, 396, 244, 6, 30, "Input",ExpressionUUID->"abcd1234-5678-9abc-def0-123456789abb"],
+Cell[15104, 404, 58, 1, 34, "Output",ExpressionUUID->"abcd1234-5678-9abc-def0-123456789abc"]
+}, Open  ]]
+}
+]
+*)
